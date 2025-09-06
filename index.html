@@ -1,16 +1,131 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width">
-  <title>replit</title>
-  <link href="style.css" rel="stylesheet" type="text/css" />
+  <meta charset="UTF-8">
+  <title>iOS Calculator</title>
+  <style>
+    body {
+      background-color: #000;
+      color: white;
+      font-family: 'Helvetica Neue', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .calculator {
+      width: 320px;
+      background-color: #000;
+      border-radius: 40px;
+      padding: 20px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.1);
+    }
+
+    .display {
+      background-color: #000;
+      color: white;
+      font-size: 48px;
+      text-align: right;
+      padding: 20px;
+      border: none;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .button {
+      padding: 20px;
+      font-size: 24px;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .button:active {
+      transform: scale(0.95);
+    }
+
+    .gray { background-color: #a5a5a5; color: black; }
+    .orange { background-color: #ff9500; color: white; }
+    .dark { background-color: #333333; }
+
+    .wide {
+      grid-column: span 2;
+      border-radius: 50px;
+    }
+  </style>
 </head>
-
 <body>
-  Hello world
-  <script src="script.js"></script>
-</body>
 
+  <div class="calculator">
+    <input type="text" class="display" disabled value="0">
+    <div class="buttons">
+      <button class="button gray" onclick="clearDisplay()">AC</button>
+      <button class="button gray" onclick="toggleSign()">±</button>
+      <button class="button gray" onclick="addToDisplay('%')">%</button>
+      <button class="button orange" onclick="addToDisplay('/')">÷</button>
+
+      <button class="button dark" onclick="addToDisplay('7')">7</button>
+      <button class="button dark" onclick="addToDisplay('8')">8</button>
+      <button class="button dark" onclick="addToDisplay('9')">9</button>
+      <button class="button orange" onclick="addToDisplay('*')">×</button>
+
+      <button class="button dark" onclick="addToDisplay('4')">4</button>
+      <button class="button dark" onclick="addToDisplay('5')">5</button>
+      <button class="button dark" onclick="addToDisplay('6')">6</button>
+      <button class="button orange" onclick="addToDisplay('-')">−</button>
+
+      <button class="button dark" onclick="addToDisplay('1')">1</button>
+      <button class="button dark" onclick="addToDisplay('2')">2</button>
+      <button class="button dark" onclick="addToDisplay('3')">3</button>
+      <button class="button orange" onclick="addToDisplay('+')">+</button>
+
+      <button class="button dark wide" onclick="addToDisplay('0')">0</button>
+      <button class="button dark" onclick="addToDisplay('.')">.</button>
+      <button class="button orange" onclick="calculateResult()">=</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.querySelector('.display');
+
+    function addToDisplay(value) {
+      if (display.value === '0' && value !== '.') {
+        display.value = value;
+      } else {
+        display.value += value;
+      }
+    }
+
+    function clearDisplay() {
+      display.value = '0';
+    }
+
+    function calculateResult() {
+      try {
+        display.value = eval(display.value.replace('÷', '/').replace('×', '*'));
+      } catch {
+        display.value = 'Error';
+      }
+    }
+
+    function toggleSign() {
+      if (display.value.startsWith('-')) {
+        display.value = display.value.slice(1);
+      } else if (display.value !== '0') {
+        display.value = '-' + display.value;
+      }
+    }
+  </script>
+
+</body>
 </html>
